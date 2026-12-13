@@ -8,12 +8,15 @@ def save(p,v):p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encodi
 def sha(b):return hashlib.sha256(b).hexdigest()
 registry=load(ROOT/'content/documents.json');documents=registry['documents'];release=load(ROOT/'content/release.json')
 assert len(documents)==registry['totalDocuments'] and len({d['id'] for d in documents})==len(documents)
-initial=load(ROOT/'catalog-shards/de03-20261213-batch11.json');assert initial['totalDocuments']==500 and initial['documents']==documents[:500] and len(documents)==1000
+initial=load(ROOT/'catalog-shards/de03-20261213-batch11.json');assert initial['totalDocuments']==500 and initial['documents']==documents[:500] and len(documents)==1500
 assert sha((ROOT/'catalog-shards/de03-20261213-batch11.json').read_bytes())=='607a949c3c0d4ee483f5ab331be49e1fc3a3437d08f953c4d1fdcc394b2c0495'
 assert sha((ROOT/'content/semantic-layout-review-batch11.json').read_bytes())=='3d0c6f6138fb73aefe757fbd9b0db7dbb127d1ca135694d44c98f29ac0bc0265'
-part12=load(ROOT/'catalog-shards/de03-20261213-batch12.json');assert part12['totalDocuments']==500 and part12['documents']==documents[500:1000] and len(documents)==1000
+part12=load(ROOT/'catalog-shards/de03-20261213-batch12.json');assert part12['totalDocuments']==500 and part12['documents']==documents[500:1000] and len(documents)==1500
 assert sha((ROOT/'catalog-shards/de03-20261213-batch12.json').read_bytes())=='f17ce048f568f893002ed239b1754f6accb84c5f6f4ccc52e80a8be3603b17ab'
 assert sha((ROOT/'content/semantic-layout-review-batch12.json').read_bytes())=='ffa9a617ef950bb14f90c62cb440f7d59adca9c7bff95ad6ea07b094e69a7970'
+part13=load(ROOT/'catalog-shards/de03-20261213-batch13.json');assert part13['totalDocuments']==500 and part13['documents']==documents[1000:1500] and len(documents)==1500
+assert sha((ROOT/'catalog-shards/de03-20261213-batch13.json').read_bytes())=='4a81f5c720b4e3d59c164ede0f4bf107a37d217908cbb161ae3e36494349d011'
+assert sha((ROOT/'content/semantic-layout-review-batch13.json').read_bytes())=='974c05ffb3d82584b23bde99124b9ba96efb0523679276516f3804e732255cba'
 prefix=(ROOT/'templates/page-prefix.tpl').read_text(encoding='utf-8');suffix=(ROOT/'templates/page-suffix.tpl').read_text(encoding='utf-8')
 languages={'ko':('', '독일 법령'),'en':('en/','German legislation'),'zh':('zh/','德国法规'),'es':('es/','Legislación alemana'),'de':('de/','Deutsche Gesetze')}
 def page(title,canonical,lang,body):
@@ -44,7 +47,7 @@ for d in documents:
     pending[d['localPath']]=html
 groups={}
 for d in documents:groups.setdefault((d['lawIdentifier'],d['sourceSha256']),[]).append(d)
-assert len(groups)==1000
+assert len(groups)==1500
 preferred=[next((d for d in reversed(group) if d.get('renderingRevision')),group[0]) for group in groups.values()]
 items=''
 for group in groups.values():

@@ -11,12 +11,15 @@ def load(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 def sha(b):return hashlib.sha256(b).hexdigest()
 documents=load(ROOT/'content/documents.json')['documents'];assert documents
 assert load(ROOT/'additions-catalog.json')['documents']==load(ROOT/'document-manifest.json')['documents']==documents
-initial=load(ROOT/'catalog-shards/de03-20261213-batch11.json');assert initial['totalDocuments']==500 and initial['documents']==documents[:500] and len(documents)==1000
+initial=load(ROOT/'catalog-shards/de03-20261213-batch11.json');assert initial['totalDocuments']==500 and initial['documents']==documents[:500] and len(documents)==1500
 assert sha((ROOT/'catalog-shards/de03-20261213-batch11.json').read_bytes())=='607a949c3c0d4ee483f5ab331be49e1fc3a3437d08f953c4d1fdcc394b2c0495'
 assert sha((ROOT/'content/semantic-layout-review-batch11.json').read_bytes())=='3d0c6f6138fb73aefe757fbd9b0db7dbb127d1ca135694d44c98f29ac0bc0265'
-part12=load(ROOT/'catalog-shards/de03-20261213-batch12.json');assert part12['totalDocuments']==500 and part12['documents']==documents[500:1000] and len(documents)==1000
+part12=load(ROOT/'catalog-shards/de03-20261213-batch12.json');assert part12['totalDocuments']==500 and part12['documents']==documents[500:1000] and len(documents)==1500
 assert sha((ROOT/'catalog-shards/de03-20261213-batch12.json').read_bytes())=='f17ce048f568f893002ed239b1754f6accb84c5f6f4ccc52e80a8be3603b17ab'
 assert sha((ROOT/'content/semantic-layout-review-batch12.json').read_bytes())=='ffa9a617ef950bb14f90c62cb440f7d59adca9c7bff95ad6ea07b094e69a7970'
+part13=load(ROOT/'catalog-shards/de03-20261213-batch13.json');assert part13['totalDocuments']==500 and part13['documents']==documents[1000:1500] and len(documents)==1500
+assert sha((ROOT/'catalog-shards/de03-20261213-batch13.json').read_bytes())=='4a81f5c720b4e3d59c164ede0f4bf107a37d217908cbb161ae3e36494349d011'
+assert sha((ROOT/'content/semantic-layout-review-batch13.json').read_bytes())=='974c05ffb3d82584b23bde99124b9ba96efb0523679276516f3804e732255cba'
 pages=list(ROOT.rglob('*.html'));assert len(pages)==len(documents)+5
 ids=set();versions=set();texts=set();canonical=set();links=0
 landing_html=[(ROOT/(prefix+'index.html')).read_text(encoding='utf-8') for prefix in ['','en/','zh/','es/','de/']]
@@ -56,7 +59,12 @@ for d in documents:
     assert d['canonicalUrl']==BASE+d['localPath'] and d['localPath']=='world-laws/'+d['id']+'.html'
     assert d['sourcePage']=='https://www.gesetze-im-internet.de/'+d['sourceSlug']+'/'
     assert d['sourceData']==d['sourcePage']+'xml.zip'
-    assert d['effectiveDate'] is None and not d['authoritativePromulgatedOriginal'] and d['historicalEditionStatus']=='not-independently-resolved'
+    assert d['effectiveDate'] is None and not d['authoritativePromulgatedOriginal']
+    if d['sourceSlug']=='wrv':
+        assert d['id']=='de-gii-wrv-20120625152447-6f8b832a021a' and d['sourceSha256']=='6f8b832a021a8f92cd6e0c12561ae60529a6ab1e047644d9f1d8ed0206150acd' and d['originalExecutionDate']=='1919-08-11'
+        assert d['historicalEditionStatus']=='historical-enactment-portal-excerpts; present application independently unresolved' and d['sourcePartialNormativeScope']=='Historical1919constitutional enactment:the official portal supplies only Article109with explicit omitted paragraphs and Articles136,137,138,139,141. This is not a full historical Weimar Constitution or a certification of present legal force. No missing provisions reconstructed.'
+        assert d['sourcePartialNormativeScope'] in (ROOT/d['localPath']).read_text(encoding='utf-8')
+    else:assert d['historicalEditionStatus']=='not-independently-resolved'
     assert d['sourceReuseReview']['sourceSha256']==d['sourceSha256']
     if d['kind']=='official-source-heading':
         assert d['sourceReuseReview']['policy']=='factual-bibliographic-data-only' and d['retainedStatutoryBodyNonWhitespaceCharacters']==0 and d['officialSourceExcerpt'] and d['underlyingFullTextPending']
@@ -71,13 +79,14 @@ for d in documents:
     assert html.count(body)==1 and html.count('<article ')==1 and sha(body.encode('utf-8'))==d['structuredRendering']['htmlSha256']
     for landing in landing_html:assert landing.count('href="'+d['canonicalUrl']+'"')==1
 same_wording=[d for d in documents if d.get('relatedOfficialSourceRecords')]
-assert len(same_wording)==0,'This new500-source shard has no reviewed same-wording group; the historical pair remains unchanged in de02'
+assert len(same_wording)==2 and {d['id'] for d in same_wording}=={'de-gii-wzg-35abs4bek-1987-05-21-20120625145817-da9d32996ce5', 'de-gii-wzg-35abs4bek-1987-07-28-20120625150359-83bb06626e91'}
+assert all(d['retainedBodyDuplicateReview']['sameCompleteSourceText'] is False and d['retainedBodyDuplicateReview']['differentOmittedCountryScopes'] is True for d in same_wording)
 for d in same_wording:
     assert d['retainedBodyDuplicateReview']['newLegalAmendment'] is False and d['retainedBodyDuplicateReview']['distinctNewWording'] is False
     peers=d['relatedOfficialSourceRecords'];assert len(peers)==1
     peer=byid[peers[0]['id']];assert peer['id']!=d['id'] and peer['lawIdentifier']!=d['lawIdentifier']
     assert peer['retainedStatutoryBodySha256']==d['retainedStatutoryBodySha256']==d['retainedBodyDuplicateReview']['sha256']
-    assert peer['originalExecutionDate']==d['originalExecutionDate']=='1948-11-04'
+    assert {peer['originalExecutionDate'],d['originalExecutionDate']}=={'1987-05-21','1987-07-28'} and peer['sourceSha256']!=d['sourceSha256']
     assert peers[0]['officialPublications']!=d['sourceLawTypeReview']['officialPromulgationReferences']
     html=(ROOT/d['localPath']).read_text(encoding='utf-8');assert 'class="related-official-publication"' in html and ('href="'+peer['canonicalUrl']+'"') in html and d['retainedBodyDuplicateReview']['notice'] in html
 locations=[x.text for x in ET.parse(ROOT/'sitemap.xml').findall('{*}url/{*}loc')]
@@ -86,7 +95,7 @@ assert 'User-agent: *\nAllow: /' in (ROOT/'robots.txt').read_text(encoding='utf-
 private=0;leaves=0;omissions=0
 if len(sys.argv) in [2,3]:
     task=Path(sys.argv[1]).resolve();receipts=load(task/'source-receipts.json');review=load(task/'source-review.json')
-    assert review['passed'] and review['allReviewedCandidateMaterialReuseApproved'] and len(review['documents'])==500 and len(documents)==1000
+    assert review['passed'] and review['allReviewedCandidateMaterialReuseApproved'] and len(review['documents'])==500 and len(documents)==1500
     originals={r['slug']:r for r in receipts['documents']}
     reviewed={d['id']:{k:v for k,v in d.items() if k!='fragmentFile'} for d in review['documents']}
     selected=[d for d in documents if d['id'] in reviewed]

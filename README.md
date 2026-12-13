@@ -1,0 +1,7 @@
+# German official-source law texts, shard3
+
+500 distinct official-source German partial non-authentic snapshots:496 retain normative wording,3 supply no body,1 has no retained body because of unchanged source-noindex exclusion policy. No missing wording reconstructed, current force or national completeness certified. Earlier4600sources/4612renderings remain immutable in world-law-de and world-law-de-02.
+
+Exact source-order text reproduction; figures, tables, formulas, external files and editorial annotations omitted at their positions. Twelve eligible pre nodes individually classified:4 boxed/compound forms omitted in full including internal instructions/notes,8 plain certificates/signature blocks retained. Actual own promulgation and governmental issuing clauses checked. Private referenced standards and award artwork are not cleared. Source, edition, retrieval and omission notices retained.
+
+Build: `python scripts/build_site.py`. Check: `python scripts/validate_site.py`; private source reprojection accepts the external task path. Every HTML includes GA4/GTM/noscript/Cloudflare/AdSense and stable shared book loader with preceding local-host CSP guard. No user-input telemetry. Machine translations live separately with unofficial machine-translation notices.

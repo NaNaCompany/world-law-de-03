@@ -1,0 +1,6 @@
+## 2026-12-14 — Add500 reviewed German sources in capacity split3
+
+- Preserve the entire selected500-source batch, rows4600:5100 of the retained dated6155-entry inventory.496 retained normative bodies,3 actual-source absent bodies and1 source-noindex-policy exclusion. No missing wording reconstructed.
+- Actual published renderer and mandatory serialization prove798435468B append floor beyond700MB conservative review threshold; all old source repositories/pages/catalogs remain unchanged. New shard has its own sitemap/robots.
+-500 XML/ZIP hashes, own forms/promulgation/issuing clauses/reuse, actual edition facts and duplicate union against4600prior source IDs plus12corrected variants checked.224993 retained leaves/12007 omission subtrees independently projected. Twelve eligible pre:4 compound/boxed forms omitted including internal notes;8 plain certificates retained.
+- Existing source templates,publisher IDs,GA4/GTM/noscript/Cloudflare/AdSense,stable shared banner and local guard preserved in build code. All505HTML and private reprojection, capacity, exactGit/Pages/HTTP and parent/main integration remain separate gates. No human legal review,current force,national completeness or indexing certification.

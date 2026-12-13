@@ -1,0 +1,13 @@
+{
+  "asOf": "2026-12-13T20:11:50.019358+00:00",
+  "sourceBatch": "20261213-batch11-de03",
+  "officialInventoryEntries": 6155,
+  "selectedDocuments": 500,
+  "sourceReviewSha256": "875b11e55726f0bfc73fa182f0813896c3a291cbf6907c5b26e0ce0f3690167a",
+  "firstBaseCommit": null,
+  "previousPublishedCommit": null,
+  "newOfficialSourceSnapshots": 500,
+  "newLegalAmendments": 0,
+  "splitFromRepository": "world-law-de-02",
+  "splitFromUnchangedCommit": "4c0c8cc241ab31d12386f0fd852c2f922571cd06"
+}

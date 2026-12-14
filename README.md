@@ -9,3 +9,5 @@ Build: `python scripts/build_site.py`. Check: `python scripts/validate_site.py`;
 Batch12 adds500official-source records:497retained bodies/3actually absent-source excerpts. Shard3 totals1000records/1005HTML,993body records/7excerpts. Prior500lawHTML/initialcatalog/semanticplan remain immutable. Source dates and adoption limits are separate from current-force certification.
 
 Batch13 adds500reviewedsource records;493retained bodies/6actualabsences/1table-policy exclusion. All old lawHTML/catalogs preserved;source-specific partial/historical and same-retained-only scope notices retained.
+
+Batch14 adds55source snapshots:52retained bodies/3actualabsences including2factual-only headings.1555records/1560HTML. The retained6155-entry inventory is processed,not national completeness. Earlier sources/histories/pins unchanged.

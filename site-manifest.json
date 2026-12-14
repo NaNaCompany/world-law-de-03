@@ -1556,23 +1556,26 @@
     "world-laws/de-gii-enwg-118asubv-20230705213505-897ad1406445.html": "7df41b9cbc8a69a652e42c4f85f2d7937be8f2a39880cac77c89775b01e712ec",
     "world-laws/de-gii--77abs3--145abs1--54abs3sgb9bek-20160713215555-3ed36ad7d493.html": "e26780e91b4e50a234f25b73be1b7a301d3b42ee462a26aa2004941bd9f757c9",
     "world-laws/de-gii--77abs3--54abs3sgb9bek-20260506180015-ec1ea34cb70b.html": "785edc1aa1ecff26bb9a17bf376fa114ba606ad184858e5cad55deb50d3cb279",
-    "index.html": "3e3e112037931dee5924e9d839a7b47e06774d1cfdd1b81a1cb642ef90668ebd",
-    "en/index.html": "632fd570e66af9b057337f991ec050e12099c2fdac246491205f50cd6c7ad4c0",
-    "zh/index.html": "4c4d52ed0f4dbdf6eeda2e2df121e95d38198ad7c0017317eba2e62c08741d30",
-    "es/index.html": "aed33e5055773656788eeb72bb3a20a4cef971561c409c818a79becf7edbdf7a",
-    "de/index.html": "8fae9de9ebe30e03e7aae3afbc8096fcd7250f510133fb213405c286b1ea05ce"
+    "world-laws/de-gii-fzulbvinkrbek-official-notice-v3-20200824213004-fd0eddf9d78f.html": "36e2bbf25214e4af7b42a2de89d614eb5717a14f9a034a2ed5ff4a4c6662db79",
+    "world-laws/de-gii-hochseeschginkrbek-official-notice-v3-20261022215511-ba8ca4cb13c6.html": "cdc4f6032a9180e4c12c8b3ee58169fcba1540f20b6eb41ed9cca12869883350",
+    "world-laws/de-gii-stvgart9s1inkrbek-official-notice-v3-20261022215512-6a77fc43b6a2.html": "b269dff0335172b3a975dd0cd36bdcd56898b6fa1dcb3282c68a513127b40682",
+    "index.html": "5715206fad55551496a4bf9744181900cf03df14f925f31c76274bca6dcee746",
+    "en/index.html": "4dc71134d188db7ef8014b2a4e4f90d7c8e33c241b759e66cfe4da1c1581bd87",
+    "zh/index.html": "1702a267f86197788e5a6e616894a8da85625d6f1a4bd2914ce5c71aa3abe86e",
+    "es/index.html": "615814da8f2ad32820601b4ab3ffa2a72036fb310dc988fbb0ffa3f6f2c40bc6",
+    "de/index.html": "457d912b99f1e663b958912b981fd2eb019bcd9b969d69cfe6110b49e215410f"
   },
   "counts": {
-    "localSourceDocuments": 1555,
-    "localRenderingSnapshots": 1555,
-    "correctedRenderingSnapshots": 0,
-    "distinctOfficialLawIdentifiers": 1555,
-    "localNormativeBodyDocuments": 1538,
-    "sourceExcerptDocuments": 17,
+    "localSourceDocuments": 1557,
+    "localRenderingSnapshots": 1558,
+    "correctedRenderingSnapshots": 3,
+    "distinctOfficialLawIdentifiers": 1557,
+    "localNormativeBodyDocuments": 1541,
+    "sourceExcerptDocuments": 16,
     "factualHeadingDocuments": 2,
-    "localLawDocuments": 1555,
-    "localHtmlPages": 1560,
-    "localCanonicalPages": 1560,
-    "sitemapUrls": 1560
+    "localLawDocuments": 1558,
+    "localHtmlPages": 1563,
+    "localCanonicalPages": 1563,
+    "sitemapUrls": 1563
   }
 }

@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-12-13T23:58:09.937395+00:00",
-  "sourceBatch": "20261213-batch14-de03",
+  "asOf": "2026-12-14T00:34:11.978885+00:00",
+  "sourceBatch": "20261214-official-announcement-recovery",
   "officialInventoryEntries": 6155,
-  "selectedDocuments": 1555,
-  "sourceReviewSha256": "1cc3f23e15c80219f737f206c2cf7d8c3b96f13b8dcbe2b99d7b6dadd482848e",
+  "selectedDocuments": 1558,
+  "sourceReviewSha256": "2be18a8831d689e32744fc4198372f792df236dee003947b29d523c995d1eea5",
   "firstBaseCommit": null,
-  "previousPublishedCommit": "43de64a9e4f6c80ffb1b5b23f28e98bb0af055ee",
-  "newOfficialSourceSnapshots": 55,
+  "previousPublishedCommit": "6b57be4ea7aaf632ca8ab000bcd91e31458a733a",
+  "newOfficialSourceSnapshots": 0,
   "newLegalAmendments": 0,
   "splitFromRepository": "world-law-de-02",
   "splitFromUnchangedCommit": "4c0c8cc241ab31d12386f0fd852c2f922571cd06"

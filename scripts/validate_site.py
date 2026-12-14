@@ -11,18 +11,22 @@ def load(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 def sha(b):return hashlib.sha256(b).hexdigest()
 documents=load(ROOT/'content/documents.json')['documents'];assert documents
 assert load(ROOT/'additions-catalog.json')['documents']==load(ROOT/'document-manifest.json')['documents']==documents
-initial=load(ROOT/'catalog-shards/de03-20261213-batch11.json');assert initial['totalDocuments']==500 and initial['documents']==documents[:500] and len(documents)==1555
+initial=load(ROOT/'catalog-shards/de03-20261213-batch11.json');assert initial['totalDocuments']==500 and initial['documents']==documents[:500] and len(documents)==1558
 assert sha((ROOT/'catalog-shards/de03-20261213-batch11.json').read_bytes())=='607a949c3c0d4ee483f5ab331be49e1fc3a3437d08f953c4d1fdcc394b2c0495'
 assert sha((ROOT/'content/semantic-layout-review-batch11.json').read_bytes())=='3d0c6f6138fb73aefe757fbd9b0db7dbb127d1ca135694d44c98f29ac0bc0265'
-part12=load(ROOT/'catalog-shards/de03-20261213-batch12.json');assert part12['totalDocuments']==500 and part12['documents']==documents[500:1000] and len(documents)==1555
+part12=load(ROOT/'catalog-shards/de03-20261213-batch12.json');assert part12['totalDocuments']==500 and part12['documents']==documents[500:1000] and len(documents)==1558
 assert sha((ROOT/'catalog-shards/de03-20261213-batch12.json').read_bytes())=='f17ce048f568f893002ed239b1754f6accb84c5f6f4ccc52e80a8be3603b17ab'
 assert sha((ROOT/'content/semantic-layout-review-batch12.json').read_bytes())=='ffa9a617ef950bb14f90c62cb440f7d59adca9c7bff95ad6ea07b094e69a7970'
-part13=load(ROOT/'catalog-shards/de03-20261213-batch13.json');assert part13['totalDocuments']==500 and part13['documents']==documents[1000:1500] and len(documents)==1555
+part13=load(ROOT/'catalog-shards/de03-20261213-batch13.json');assert part13['totalDocuments']==500 and part13['documents']==documents[1000:1500] and len(documents)==1558
 assert sha((ROOT/'catalog-shards/de03-20261213-batch13.json').read_bytes())=='4a81f5c720b4e3d59c164ede0f4bf107a37d217908cbb161ae3e36494349d011'
 assert sha((ROOT/'content/semantic-layout-review-batch13.json').read_bytes())=='974c05ffb3d82584b23bde99124b9ba96efb0523679276516f3804e732255cba'
-part14=load(ROOT/'catalog-shards/de03-20261213-batch14.json');assert part14['totalDocuments']==55 and part14['documents']==documents[1500:1555] and len(documents)==1555
+part14=load(ROOT/'catalog-shards/de03-20261213-batch14.json');assert part14['totalDocuments']==55 and part14['documents']==documents[1500:1555] and len(documents)==1558
 assert sha((ROOT/'catalog-shards/de03-20261213-batch14.json').read_bytes())=='baedac9d4c5a6778962353212dfaff4a103d1d798b66a0a4e29a89a05f0fe411'
 assert sha((ROOT/'content/semantic-layout-review-batch14.json').read_bytes())=='47755e9aeee8ffeae6f5e2c96322eb3df87d8a243bde63b9e21980698db78bf9'
+recovery=load(ROOT/'catalog-shards/de03-official-announcement-recovery-20261214.json');assert recovery['totalDocuments']==3 and recovery['documents']==documents[1555:1558] and recovery['newOfficialSourceSnapshots']==recovery['newLegalAmendments']==0
+assert sha((ROOT/'catalog-shards/de03-official-announcement-recovery-20261214.json').read_bytes())=='9ad15667531aa11250d190b4e239fcaee4db429043c7c29dbe24b61348cffb6b'
+assert sha((ROOT/'content/official-announcement-classification-review.json').read_bytes())=='fe7bfbc659bfeb123cb31c77f41e12e5882bc999c24c4cbf0c17953d266a67d3'
+assert sha((ROOT/'content/announcement-previous-renderings.json').read_bytes())=='8d9c5333017c4bbc0e919dcf576a707784610f223b836c1ca86f5d7be395ca70'
 pages=list(ROOT.rglob('*.html'));assert len(pages)==len(documents)+5
 ids=set();versions=set();texts=set();canonical=set();links=0
 landing_html=[(ROOT/(prefix+'index.html')).read_text(encoding='utf-8') for prefix in ['','en/','zh/','es/','de/']]
@@ -52,9 +56,20 @@ assert links>=len(documents)*5,'All five directory-to-law link sets must be chec
 byid={d['id']:d for d in documents}
 for d in documents:
     if d.get('renderingRevision'):
-        previous=byid[d['renderingRevision']['previousDocumentId']]
+        revision=d['renderingRevision']
+        if revision['renderer']=='de-xml-text-structure-v3-official-announcement':
+            previous=next(x for x in load(ROOT/'content/announcement-previous-renderings.json')['documents'] if x['id']==revision['previousDocumentId'])
+            assert revision['reviewSha256']=='fe7bfbc659bfeb123cb31c77f41e12e5882bc999c24c4cbf0c17953d266a67d3'
+            assert d['officialAnnouncementReview'] in load(ROOT/'content/official-announcement-classification-review.json')['documents']
+            assert d['officialAnnouncementReview']['id']==previous['id'] and not d['officialSourceExcerpt']
+            assert d['retainedStatutoryBodySha256']==d['officialAnnouncementReview']['textSha256']
+            assert d['structuredRendering']['reviewedOfficialAnnouncementNodes']==1 and d['omissions']==[]
+        else:
+            previous=byid[revision['previousDocumentId']]
+            assert revision['reviewSha256']=='e135d1f72a5d5e3dc82a8a04919e23cd310c3763aa03155cd664cdb23d813ba8'
         for field in ['lawIdentifier','sourceSlug','sourceSha256','archiveSha256','sourcePage','sourceData','retrievedAt','originalExecutionDate','sourceBuildDate','rights','rightsUrl']:assert d[field]==previous[field]
-        assert d['editionIntent']=='rendering-correction' and not d['renderingRevision']['newLegalAmendment'] and d['originalSourceRevisionIdentifier']==previous['revisionIdentifier'] and d['renderingRevision']['reviewSha256']=='e135d1f72a5d5e3dc82a8a04919e23cd310c3763aa03155cd664cdb23d813ba8'
+        assert d['editionIntent']=='rendering-correction' and not revision['newLegalAmendment'] and d['originalSourceRevisionIdentifier']==previous['revisionIdentifier']
+        assert d['structuredRendering']['sourceTreeSha256']==previous['structuredRendering']['sourceTreeSha256'] and d['structuredRendering']['sourceLeafSequenceSha256']==previous['structuredRendering']['sourceLeafSequenceSha256']
     assert d['id'] not in ids;ids.add(d['id'])
     version=(d['lawIdentifier'],d['revisionIdentifier']);assert version not in versions;versions.add(version)
     assert d['textSha256'] not in texts;texts.add(d['textSha256'])
@@ -98,7 +113,7 @@ assert 'User-agent: *\nAllow: /' in (ROOT/'robots.txt').read_text(encoding='utf-
 private=0;leaves=0;omissions=0
 if len(sys.argv) in [2,3]:
     task=Path(sys.argv[1]).resolve();receipts=load(task/'source-receipts.json');review=load(task/'source-review.json')
-    assert review['passed'] and review['allReviewedCandidateMaterialReuseApproved'] and len(review['documents'])==55 and len(documents)==1555
+    assert review['passed'] and review['allReviewedCandidateMaterialReuseApproved'] and len(review['documents'])==55 and len(documents)==1558
     originals={r['slug']:r for r in receipts['documents']}
     reviewed={d['id']:{k:v for k,v in d.items() if k!='fragmentFile'} for d in review['documents']}
     selected=[d for d in documents if d['id'] in reviewed]

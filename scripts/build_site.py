@@ -8,18 +8,22 @@ def save(p,v):p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encodi
 def sha(b):return hashlib.sha256(b).hexdigest()
 registry=load(ROOT/'content/documents.json');documents=registry['documents'];release=load(ROOT/'content/release.json')
 assert len(documents)==registry['totalDocuments'] and len({d['id'] for d in documents})==len(documents)
-initial=load(ROOT/'catalog-shards/de03-20261213-batch11.json');assert initial['totalDocuments']==500 and initial['documents']==documents[:500] and len(documents)==1555
+initial=load(ROOT/'catalog-shards/de03-20261213-batch11.json');assert initial['totalDocuments']==500 and initial['documents']==documents[:500] and len(documents)==1558
 assert sha((ROOT/'catalog-shards/de03-20261213-batch11.json').read_bytes())=='607a949c3c0d4ee483f5ab331be49e1fc3a3437d08f953c4d1fdcc394b2c0495'
 assert sha((ROOT/'content/semantic-layout-review-batch11.json').read_bytes())=='3d0c6f6138fb73aefe757fbd9b0db7dbb127d1ca135694d44c98f29ac0bc0265'
-part12=load(ROOT/'catalog-shards/de03-20261213-batch12.json');assert part12['totalDocuments']==500 and part12['documents']==documents[500:1000] and len(documents)==1555
+part12=load(ROOT/'catalog-shards/de03-20261213-batch12.json');assert part12['totalDocuments']==500 and part12['documents']==documents[500:1000] and len(documents)==1558
 assert sha((ROOT/'catalog-shards/de03-20261213-batch12.json').read_bytes())=='f17ce048f568f893002ed239b1754f6accb84c5f6f4ccc52e80a8be3603b17ab'
 assert sha((ROOT/'content/semantic-layout-review-batch12.json').read_bytes())=='ffa9a617ef950bb14f90c62cb440f7d59adca9c7bff95ad6ea07b094e69a7970'
-part13=load(ROOT/'catalog-shards/de03-20261213-batch13.json');assert part13['totalDocuments']==500 and part13['documents']==documents[1000:1500] and len(documents)==1555
+part13=load(ROOT/'catalog-shards/de03-20261213-batch13.json');assert part13['totalDocuments']==500 and part13['documents']==documents[1000:1500] and len(documents)==1558
 assert sha((ROOT/'catalog-shards/de03-20261213-batch13.json').read_bytes())=='4a81f5c720b4e3d59c164ede0f4bf107a37d217908cbb161ae3e36494349d011'
 assert sha((ROOT/'content/semantic-layout-review-batch13.json').read_bytes())=='974c05ffb3d82584b23bde99124b9ba96efb0523679276516f3804e732255cba'
-part14=load(ROOT/'catalog-shards/de03-20261213-batch14.json');assert part14['totalDocuments']==55 and part14['documents']==documents[1500:1555] and len(documents)==1555
+part14=load(ROOT/'catalog-shards/de03-20261213-batch14.json');assert part14['totalDocuments']==55 and part14['documents']==documents[1500:1555] and len(documents)==1558
 assert sha((ROOT/'catalog-shards/de03-20261213-batch14.json').read_bytes())=='baedac9d4c5a6778962353212dfaff4a103d1d798b66a0a4e29a89a05f0fe411'
 assert sha((ROOT/'content/semantic-layout-review-batch14.json').read_bytes())=='47755e9aeee8ffeae6f5e2c96322eb3df87d8a243bde63b9e21980698db78bf9'
+recovery=load(ROOT/'catalog-shards/de03-official-announcement-recovery-20261214.json');assert recovery['totalDocuments']==3 and recovery['documents']==documents[1555:1558] and recovery['newOfficialSourceSnapshots']==recovery['newLegalAmendments']==0
+assert sha((ROOT/'catalog-shards/de03-official-announcement-recovery-20261214.json').read_bytes())=='9ad15667531aa11250d190b4e239fcaee4db429043c7c29dbe24b61348cffb6b'
+assert sha((ROOT/'content/official-announcement-classification-review.json').read_bytes())=='fe7bfbc659bfeb123cb31c77f41e12e5882bc999c24c4cbf0c17953d266a67d3'
+assert sha((ROOT/'content/announcement-previous-renderings.json').read_bytes())=='8d9c5333017c4bbc0e919dcf576a707784610f223b836c1ca86f5d7be395ca70'
 prefix=(ROOT/'templates/page-prefix.tpl').read_text(encoding='utf-8');suffix=(ROOT/'templates/page-suffix.tpl').read_text(encoding='utf-8')
 languages={'ko':('', '독일 법령'),'en':('en/','German legislation'),'zh':('zh/','德国法规'),'es':('es/','Legislación alemana'),'de':('de/','Deutsche Gesetze')}
 def page(title,canonical,lang,body):
@@ -34,7 +38,7 @@ for d in documents:
     if d.get('parentSourceRelationship'):
         relation=d['parentSourceRelationship'];details['Parent source / adoption']=relation['sourcePage'];details['Current official related section']=relation['currentOfficialSectionUrl'];details['Parent relationship limits']=relation['notice']
     if d.get('renderingRevision'):
-        revision=d['renderingRevision'];details['Processing revision']='Corrected text-only rendering v2; not a legal amendment';details['Unchanged official source edition']=d['originalSourceRevisionIdentifier'];details['Earlier rendering']=revision['previousCanonicalUrl'];details['Processing corrected at (not a legal date)']=revision['processingCorrectedAt']
+        revision=d['renderingRevision'];details['Processing revision']=('Reviewed official-announcement rendering v3; not a legal amendment' if revision['renderer']=='de-xml-text-structure-v3-official-announcement' else 'Corrected text-only rendering v2; not a legal amendment');details['Unchanged official source edition']=d['originalSourceRevisionIdentifier'];details['Earlier rendering']=revision['previousCanonicalUrl'];details['Processing corrected at (not a legal date)']=revision['processingCorrectedAt']
     metadata='<dl>'+''.join('<dt>'+escape(k)+'</dt><dd>'+('<a href="'+escape(v,quote=True)+'">Official source</a>' if k in ['Source','Parent source / adoption','Current official related section','Earlier rendering'] else escape(v))+'</dd>' for k,v in details.items())+'</dl>'
     article='<article lang="de" class="law-document"><p class="kind">'+escape(d['kind'])+'</p><h1>'+escape(d['title'])+'</h1><p class="scope">'+escape(d['versionLabel'])+'</p>'+metadata+body.decode('utf-8')+'</article>'
     footer='<footer><p>Partial unofficial text reproduction. Figures, tables, formulas, external files and source editorial notes are omitted at their source positions. Consult the full official source before relying on the text.</p><p class="attribution">Source: Gesetze im Internet (BMJV / BfJ). XML transformed into text by NaNa Law Library. Legislative wording: <a href="'+d['rightsUrl']+'">UrhG §5(1)</a>. Referenced private standards remain subject to §5(3). <a href="https://www.gesetze-im-internet.de/hinweise.html">Official edition and reuse guidance</a>. No government endorsement.</p><a href="'+BASE+'">German legislation</a> · <a href="https://nanalab.kr/world-law-portal/">World law portal</a></footer>'
@@ -50,12 +54,12 @@ for d in documents:
     pending[d['localPath']]=html
 groups={}
 for d in documents:groups.setdefault((d['lawIdentifier'],d['sourceSha256']),[]).append(d)
-assert len(groups)==1555
+assert len(groups)==1557
 preferred=[next((d for d in reversed(group) if d.get('renderingRevision')),group[0]) for group in groups.values()]
 items=''
 for group in groups.values():
     current=next((d for d in reversed(group) if d.get('renderingRevision')),group[0])
-    archives=''.join('<a href="'+d['canonicalUrl']+'">Earlier rendering (before ASCII-layout correction)</a>' for d in group if d['id']!=current['id'])
+    archives=''.join('<a href="'+d['canonicalUrl']+'">Earlier rendering (before processing correction)</a>' for d in group if d['id']!=current['id'])
     items+='<li><div class="document"><a class="document-link" lang="de" href="'+current['canonicalUrl']+'">'+escape(current['title'])+'</a><p class="edition">'+escape(current['versionLabel'])+'</p>'+archives+'<a href="'+current['sourcePage']+'">Official source</a></div></li>'
 navigation='<nav class="country-nav">'+''.join('<a href="'+BASE+path+'" lang="'+language+'">'+label+'</a>' for language,(path,label) in languages.items())+'</nav>'
 for language,(path,label) in languages.items():
@@ -69,7 +73,7 @@ assert len(urls)==len(set(urls)) and len(urls)<=50000
 xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+escape(url)+'</loc></url>\n' for url in urls)+'</urlset>\n'
 (ROOT/'sitemap.xml').write_text(xml,encoding='utf-8',newline='\n')
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+BASE+'sitemap.xml\n',encoding='utf-8',newline='\n')
-counts={'localSourceDocuments':len(groups),'localRenderingSnapshots':len(documents),'correctedRenderingSnapshots':0,'distinctOfficialLawIdentifiers':len({d['lawIdentifier'] for d in documents}),'localNormativeBodyDocuments':sum(not d.get('officialSourceExcerpt',False) for d in preferred),'sourceExcerptDocuments':sum(bool(d.get('officialSourceExcerpt')) for d in preferred),'factualHeadingDocuments':sum(d['kind']=='official-source-heading' for d in preferred),'localLawDocuments':len(documents),'localHtmlPages':len(pending),'localCanonicalPages':len(pending),'sitemapUrls':len(urls)}
+counts={'localSourceDocuments':len(groups),'localRenderingSnapshots':len(documents),'correctedRenderingSnapshots':3,'distinctOfficialLawIdentifiers':len({d['lawIdentifier'] for d in documents}),'localNormativeBodyDocuments':sum(not d.get('officialSourceExcerpt',False) for d in preferred),'sourceExcerptDocuments':sum(bool(d.get('officialSourceExcerpt')) for d in preferred),'factualHeadingDocuments':sum(d['kind']=='official-source-heading' for d in preferred),'localLawDocuments':len(documents),'localHtmlPages':len(pending),'localCanonicalPages':len(pending),'sitemapUrls':len(urls)}
 publication={'schemaVersion':1,'repository':'world-law-de-03','publicBase':BASE,'counts':counts,'asOf':release['asOf'],'languages':list(languages),'languagePaths':{key:value[0] for key,value in languages.items()},'scope':'Selected official-portal non-authentic consolidated legislative wording. Original German text, partial reproduction; no completeness, current legal-force or indexing certification.','textOnly':True,'pdfsProvided':False,'imagesProvided':False,'machineTranslation':False,'allFourPublisherIntegrationsInEveryHTML':True,'localPreviewGuardBeforeIntegrations':True,'sharedBookBanner':'https://nanalab.kr/src_cdn/banner/astra.js','sourceInventoryEntriesAtObservation':release['officialInventoryEntries']}
 for name in ['publication.json','publisher-status.json','collection-scope.json']:save(ROOT/name,publication)
 save(ROOT/'site-manifest.json',{'repository':'world-law-de-03','pages':{name:sha(value.encode('utf-8')) for name,value in pending.items()},'counts':counts})

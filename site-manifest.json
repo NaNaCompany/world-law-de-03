@@ -1559,23 +1559,24 @@
     "world-laws/de-gii-fzulbvinkrbek-official-notice-v3-20200824213004-fd0eddf9d78f.html": "36e2bbf25214e4af7b42a2de89d614eb5717a14f9a034a2ed5ff4a4c6662db79",
     "world-laws/de-gii-hochseeschginkrbek-official-notice-v3-20261022215511-ba8ca4cb13c6.html": "cdc4f6032a9180e4c12c8b3ee58169fcba1540f20b6eb41ed9cca12869883350",
     "world-laws/de-gii-stvgart9s1inkrbek-official-notice-v3-20261022215512-6a77fc43b6a2.html": "b269dff0335172b3a975dd0cd36bdcd56898b6fa1dcb3282c68a513127b40682",
-    "index.html": "5715206fad55551496a4bf9744181900cf03df14f925f31c76274bca6dcee746",
-    "en/index.html": "4dc71134d188db7ef8014b2a4e4f90d7c8e33c241b759e66cfe4da1c1581bd87",
-    "zh/index.html": "1702a267f86197788e5a6e616894a8da85625d6f1a4bd2914ce5c71aa3abe86e",
-    "es/index.html": "615814da8f2ad32820601b4ab3ffa2a72036fb310dc988fbb0ffa3f6f2c40bc6",
-    "de/index.html": "457d912b99f1e663b958912b981fd2eb019bcd9b969d69cfe6110b49e215410f"
+    "world-laws/de-gii-rvbeitrsbek-2027-20261214215513-21515ccc0d04.html": "23bc97e93b218f39aa35b3d9a85af1b2fa0384bd7986d24bc6870007d187f84b",
+    "index.html": "86c3744dce5a97ccc1f96f23522d0682498ee779b2be9e219a30c81979544967",
+    "en/index.html": "f7215d80004d65960741dccb2af88efb7fcd79fb0a542f7a934e20640a411c54",
+    "zh/index.html": "5fdd931a7d0cf069a8badf1bac6eac6d648178065d401f689b6f0b89840c2ccb",
+    "es/index.html": "44f42e0d1178a32fa97f975115bce22dcba6748687f6b4cc53880d5bf72bd38c",
+    "de/index.html": "e8564983ae64ef2955d1cb627ddc79f649889cfab7d2920433d6f63ae397c3ac"
   },
   "counts": {
-    "localSourceDocuments": 1557,
-    "localRenderingSnapshots": 1558,
+    "localSourceDocuments": 1558,
+    "localRenderingSnapshots": 1559,
     "correctedRenderingSnapshots": 3,
-    "distinctOfficialLawIdentifiers": 1557,
-    "localNormativeBodyDocuments": 1541,
+    "distinctOfficialLawIdentifiers": 1558,
+    "localNormativeBodyDocuments": 1542,
     "sourceExcerptDocuments": 16,
     "factualHeadingDocuments": 2,
-    "localLawDocuments": 1558,
-    "localHtmlPages": 1563,
-    "localCanonicalPages": 1563,
-    "sitemapUrls": 1563
+    "localLawDocuments": 1559,
+    "localHtmlPages": 1564,
+    "localCanonicalPages": 1564,
+    "sitemapUrls": 1564
   }
 }

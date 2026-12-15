@@ -11,3 +11,8 @@ Batch12 adds500official-source records:497retained bodies/3actually absent-sourc
 Batch13 adds500reviewedsource records;493retained bodies/6actualabsences/1table-policy exclusion. All old lawHTML/catalogs preserved;source-specific partial/historical and same-retained-only scope notices retained.
 
 Batch14 adds55source snapshots:52retained bodies/3actualabsences including2factual-only headings.1555records/1560HTML. The retained6155-entry inventory is processed,not national completeness. Earlier sources/histories/pins unchanged.
+
+
+## 2026-12-16 — One newly collected official notice
+
+Added one official governmental notice:BGBl.2026I Nr.375,calendar-year scope2027,execution2026-12-08. XML and three independently served official HTML paragraphs match. An exact source-bound comparison handles only one unclosed outer website div;raw source/legal text is unchanged. UrhG§5(1),private standards excluded by§5(3). One editorial footnote omitted;15retained leaves,641characters,eight rejected corruptions. No new legal amendment or commencement/current-force certification. Preserve every previous1,558record and all existing legal HTML/source observations/renderers/builders/validators/catalogs. Use versioned build_site_20261216.py and validate_site_20261216.py;both retain prior prefix pins and all old checks. Exact Pages/full public HTTP/root/main/sitemaps/queues remain required.

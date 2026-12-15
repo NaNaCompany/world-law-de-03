@@ -516074,10 +516074,168 @@
         "newLegalAmendment": false,
         "currentLegalForceCertified": false
       }
+    },
+    {
+      "id": "de-gii-rvbeitrsbek-2027-20261214215513-21515ccc0d04",
+      "country": "DE",
+      "countryNameKo": "독일",
+      "repository": "world-law-de-03",
+      "documentLanguage": "de",
+      "title": "Bekanntmachung der Beitragssätze in der allgemeinen Rentenversicherung und der knappschaftlichen Rentenversicherung für das Jahr 2027",
+      "inventoryTitle": "Bekanntmachung der Beitragssätze in der allgemeinen Rentenversicherung und der knappschaftlichen Rentenversicherung für das Jahr 2027",
+      "kind": "official-notice",
+      "documentNature": "German-official-portal-non-authentic-consolidated-legislative-wording",
+      "lawIdentifier": "BJNR1770A0026",
+      "sourceSlug": "rvbeitrsbek_2027",
+      "revisionIdentifier": "BJNR1770A0026_20261214215513_21515ccc0d04",
+      "sourcePage": "https://www.gesetze-im-internet.de/rvbeitrsbek_2027/",
+      "sourceData": "https://www.gesetze-im-internet.de/rvbeitrsbek_2027/xml.zip",
+      "publisher": "Bundesministerium der Justiz und für Verbraucherschutz / Bundesamt für Justiz, Gesetze im Internet",
+      "sourceSha256": "21515ccc0d04b17212555ee7f62a109039ea83b4fee1579b1a78269471e77318",
+      "archiveSha256": "763f6800e5e05b97e18b54d6f2924c4b4820f03b5665a7ac0441e92de6243658",
+      "retrievedAt": "2026-12-15T17:13:00.773094+00:00",
+      "scopeAsOf": "2026-12-15T17:13:00.773094+00:00",
+      "originalExecutionDate": "2026-12-08",
+      "originalExecutionDateMeaning": "Ausfertigung date from the source;not independently resolved commencement.",
+      "effectiveDate": null,
+      "effectiveDateMeaning": "Not independently resolved;calendar-year applicability,XML build date,execution date and editorial Textnachweis are not general commencement dates.",
+      "sourceBuildDate": "20261214215513",
+      "editionScope": "official-portal-consolidated-snapshot-at-retrieval",
+      "historicalEditionStatus": "not-independently-resolved",
+      "authoritativePromulgatedOriginal": false,
+      "versionLabel": "Official governmental notice concerning calendar year 2027. Non-authentic portal text snapshot;XML build 20261214215513;retrieved 2026-12-15T17:13:00.773094+00:00. Editorial annotation omitted with its source position. No independent commencement or current-force certification.",
+      "rights": "Official laws,ordinances,decrees and official notices:UrhG §5(1). Referenced private standards remain subject to §5(3).",
+      "rightsUrl": "https://www.gesetze-im-internet.de/urhg/__5.html",
+      "sourceReuseReview": {
+        "policy": "UrhG-5-1",
+        "policyUrl": "https://www.gesetze-im-internet.de/urhg/__5.html",
+        "sourceSha256": "21515ccc0d04b17212555ee7f62a109039ea83b4fee1579b1a78269471e77318",
+        "documentNature": "German-official-portal-non-authentic-consolidated-legislative-wording",
+        "basis": "UrhG §5(1):own officially promulgated governmental notice wording and factual identifiers only. Referenced private standards are not freed by §5(3). No actual private records,private works,images or site designs reproduced.",
+        "officialGuidanceUrl": "https://www.gesetze-im-internet.de/hinweise.html",
+        "referenceEvidence": [
+          {
+            "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+            "sha256": "0d1230ebb389ebdfdd0cb265ac74ee91345d19787520507c4db51cf85e375524",
+            "retrievedAt": "2026-12-15T17:11:05.602418+00:00"
+          },
+          {
+            "url": "https://www.gesetze-im-internet.de/hinweise.html",
+            "sha256": "d4a663fe8142492fed659c8939755be6e3b72de3ce6f050fffdf969f90e271a9",
+            "retrievedAt": "2026-12-15T17:11:04.756602+00:00"
+          }
+        ]
+      },
+      "sourceLawTypeReview": {
+        "sourceSlug": "rvbeitrsbek_2027",
+        "title": "Bekanntmachung der Beitragssätze in der allgemeinen Rentenversicherung und der knappschaftlichen Rentenversicherung für das Jahr 2027",
+        "sourceSha256": "21515ccc0d04b17212555ee7f62a109039ea83b4fee1579b1a78269471e77318",
+        "kind": "official-notice",
+        "method": "Own official promulgation,operative governmental announcement and federal ministry matched in XML and separately served HTML.",
+        "officialPromulgationReferences": [
+          {
+            "type": "amtlich",
+            "periodical": "BGBl. I",
+            "citation": "2026, Nr. 375"
+          }
+        ],
+        "evidence": [
+          {
+            "officialHTMLURL": "https://www.gesetze-im-internet.de/rvbeitrsbek_2027/BJNR1770A0026.html",
+            "officialHTMLSha256": "fb23695c787359a37405497dab01f81571fbd9290a94863d10e2e417a1597e7b",
+            "ownOfficialPublications": [
+              {
+                "type": "amtlich",
+                "periodical": "BGBl. I",
+                "citation": "2026, Nr. 375"
+              }
+            ],
+            "operativeAuthority": "§158(4)SGBVI",
+            "issuingBody": "Bundesministerium für Arbeit und Soziales",
+            "matchingNormativeParagraphs": 3,
+            "sourceBoundHTMLShellComparisonSha256": "76d2613876b56bd6764ba3d0760be5797e8472c8bd9c9c986d9e09c6e01a4031"
+          }
+        ]
+      },
+      "reuseConditions": [
+        "Source:Gesetze im Internet,BMJV/BfJ. NaNa Law Library transformed official XML into an unofficial partial text reproduction.",
+        "Preserve original source,edition,retrieval time,processing credit and source-position omission notices. No government endorsement.",
+        "No website design,logos,private records,private standards,editorial annotations,figures,tables or formulas reproduced."
+      ],
+      "omissions": [
+        {
+          "type": "editorial-note",
+          "position": "/dokumente/children/0/children/1/children/0",
+          "scope": "Entire official fussnoten subtree, including descendants. Adjacent titles and remarks outside the subtree remain.",
+          "notice": "Portal omission, not statutory wording: fussnoten omitted at this source position.",
+          "officialUrl": "https://www.gesetze-im-internet.de/rvbeitrsbek_2027/",
+          "sourceNode": 10,
+          "subtreeSha256": "299537c4645416c1dde3f55a1a3a87cf989b0c7b69ecca2b9d58ef200404ba08"
+        }
+      ],
+      "textSha256": "6b3696ea7fcf02f6665fa744a75967ccb0c8c0d9f635f6fcc2acf59d07d7fa73",
+      "characters": 641,
+      "structuredRendering": {
+        "renderer": "de-xml-text-structure-v1",
+        "htmlSha256": "13278a445bdee2ae290e6754a1e4c3ae7d78fde59193744af78f7a29f51577d5",
+        "sourceLeafSequenceSha256": "de0730be7e1f79998b0c26566eacbabf65457eb7bc237d0cecef20b1a30d94a1",
+        "retainedLeafSequenceSha256": "d27910d6f4c35619f5482d7575a5c5a9bc2881a9bad96c2bde3b1a1015b3a967",
+        "sourceTreeSha256": "3b34f4e854aa1fc6c55d1c16f9007bed11c2f1d4846c8488dbb2c0ff0f68540d",
+        "textSha256": "6b3696ea7fcf02f6665fa744a75967ccb0c8c0d9f635f6fcc2acf59d07d7fa73",
+        "characters": 641,
+        "sourceLeafCount": 17,
+        "retainedLeafCount": 15,
+        "sourceNodeCount": 33,
+        "structureCounts": {
+          "dokumente": 1,
+          "norm": 3,
+          "metadaten": 3,
+          "jurabk": 3,
+          "ausfertigung-datum": 1,
+          "fundstelle": 1,
+          "periodikum": 1,
+          "zitstelle": 1,
+          "langue": 1,
+          "textdaten": 3,
+          "fussnoten": 1,
+          "Content": 3,
+          "P": 4,
+          "BR": 1,
+          "pre": 1,
+          "enbez": 2,
+          "text": 2,
+          "SP": 1
+        }
+      },
+      "localPath": "world-laws/de-gii-rvbeitrsbek-2027-20261214215513-21515ccc0d04.html",
+      "canonicalUrl": "https://nanalab.kr/world-law-de-03/world-laws/de-gii-rvbeitrsbek-2027-20261214215513-21515ccc0d04.html",
+      "editionIntent": "new-law",
+      "norms": 3,
+      "projection": {
+        "retainedLeaves": 15,
+        "retainedNodes": 28,
+        "outermostOmissions": 1,
+        "sourceLeaves": 17,
+        "sourceNodes": 33
+      },
+      "retainedStatutoryBodyCharacters": 408,
+      "retainedStatutoryBodyNonWhitespaceCharacters": 351,
+      "retainedStatutoryBodySha256": "e819c5d9316ff01556f26cd0207e11543ea149baa440a88cbb51a63dcd471b6b",
+      "officialSourceExcerpt": false,
+      "sourceOnlyHeadingOrDeletionMarkers": false,
+      "calendarYearScope": 2027,
+      "newLegalAmendmentAsserted": false,
+      "independentOfficialHTMLBodyComparison": {
+        "sourceURL": "https://www.gesetze-im-internet.de/rvbeitrsbek_2027/BJNR1770A0026.html",
+        "sourceSha256": "fb23695c787359a37405497dab01f81571fbd9290a94863d10e2e417a1597e7b",
+        "paragraphs": 3,
+        "rawSourceNormalized": false,
+        "comparisonOnlyOuterShellException": true
+      }
     }
   ],
-  "totalDocuments": 1558,
-  "uniqueSourceSnapshots": 1557,
+  "totalDocuments": 1559,
+  "uniqueSourceSnapshots": 1558,
   "correctedRenderingSnapshots": 3,
-  "scope": "1557local source identities/1558renderings;3source-bound official-announcement corrections to already preserved source editions in shards2/3. No new law, official source identity or legal amendment. Earlier snapshots remain unchanged."
+  "scope": "1,558 local official-source identities and 1,559 renderings,including three preserved processing corrections. One newly collected governmental notice is separate from any legal-amendment/current-force claim."
 }

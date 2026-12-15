@@ -3,19 +3,19 @@
   "repository": "world-law-de-03",
   "publicBase": "https://nanalab.kr/world-law-de-03/",
   "counts": {
-    "localSourceDocuments": 1557,
-    "localRenderingSnapshots": 1558,
+    "localSourceDocuments": 1558,
+    "localRenderingSnapshots": 1559,
     "correctedRenderingSnapshots": 3,
-    "distinctOfficialLawIdentifiers": 1557,
-    "localNormativeBodyDocuments": 1541,
+    "distinctOfficialLawIdentifiers": 1558,
+    "localNormativeBodyDocuments": 1542,
     "sourceExcerptDocuments": 16,
     "factualHeadingDocuments": 2,
-    "localLawDocuments": 1558,
-    "localHtmlPages": 1563,
-    "localCanonicalPages": 1563,
-    "sitemapUrls": 1563
+    "localLawDocuments": 1559,
+    "localHtmlPages": 1564,
+    "localCanonicalPages": 1564,
+    "sitemapUrls": 1564
   },
-  "asOf": "2026-12-14T00:34:11.978885+00:00",
+  "asOf": "2026-12-15T17:13:00.773094+00:00",
   "languages": [
     "ko",
     "en",
@@ -38,5 +38,5 @@
   "allFourPublisherIntegrationsInEveryHTML": true,
   "localPreviewGuardBeforeIntegrations": true,
   "sharedBookBanner": "https://nanalab.kr/src_cdn/banner/astra.js",
-  "sourceInventoryEntriesAtObservation": 6155
+  "sourceInventoryEntriesAtObservation": 6156
 }
